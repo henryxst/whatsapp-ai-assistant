@@ -1,0 +1,20 @@
+{
+  "name": "nexa-ai-backend",
+  "version": "1.0.0",
+  "description": "Backend NEXA AI - WhatsApp + IA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "init-db": "node init-db.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "socket.io": "^4.7.2",
+    "dotenv-flow": "^4.0.0",
+    "@whiskeysockets/baileys": "^6.7.9",
+    "qrcode-terminal": "^0.12.0",
+    "node-fetch": "^3.3.2"
+  }
+}

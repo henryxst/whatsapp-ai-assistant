@@ -1,0 +1,54 @@
+# 🚀 NEXA AI — Guia Simples (3 passos)
+
+## Passo 1 — Instalar
+Clique duas vezes em **`1-INSTALAR.bat`**
+
+Aguarde terminar (instala tudo automaticamente).
+
+> Precisa ter o [Node.js](https://nodejs.org/) instalado. Se não tiver, o script avisa.
+
+---
+
+## Passo 2 — Executar
+Clique duas vezes em **`2-EXECUTAR.bat`**
+
+Abre 2 janelas:
+- **Backend** → mostra o QR Code do WhatsApp
+- **Frontend** → o painel web
+
+Depois abra no navegador: **http://localhost:3000**
+
+1. Clique em **"Cadastre-se"** e crie sua conta
+2. Vá em **"Conectar WhatsApp"**
+3. Escaneie o QR Code com o WhatsApp do seu celular
+
+---
+
+## Passo 3 — Acessar pela internet (celular / fora de casa)
+Clique duas vezes em **`3-EXPOR-WEB.bat`**
+
+Ele instala o `cloudflared` e cria um link público tipo:
+```
+https://palavras-aleatorias.trycloudflare.com
+```
+
+⚠️ Esse link **muda toda vez** que você reinicia. Para link fixo seria preciso um domínio (pago). Para uso pessoal, o link temporário serve.
+
+---
+
+## ❓ Problemas comuns
+
+| Problema | Solução |
+|----------|---------|
+| `node` não reconhecido | Instale o Node.js e reinicie o PC |
+| Porta 3001 em uso | Feche outros programas ou reinicie o PC |
+| QR Code não aparece | Aguarde 10s; se não aparecer, rode `2-EXECUTAR.bat` de novo |
+| Erro ao instalar | Apague a pasta `node_modules` e rode `1-INSTALAR.bat` de novo |
+
+---
+
+## 📁 Estrutura
+- `backend/` — servidor WhatsApp + API (porta 3001)
+- `frontend/` — painel web (porta 3000)
+- `backend/data/nexa-ai.db` — seu banco de dados local (não apague!)
+- `backend/session/` — sessão do WhatsApp (não apague, evita reescanear QR)

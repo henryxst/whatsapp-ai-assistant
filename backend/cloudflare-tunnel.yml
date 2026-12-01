@@ -1,0 +1,7 @@
+version: 2
+tunnel: nexa-ai-tunnel
+credentials-file: C:\Users\henrique\.cloudflared\nexa-ai-tunnel.json
+ingress:
+  - hostname: nexa-ai-backend.trycloudflare.com
+    service: http://localhost:3001
+  - service: http_status:404
