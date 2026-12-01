@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - JWT_SECRET=nexa-ai-secret-key-change-in-production-min-32-chars
+      - ADMIN_EMAIL=henrique@email.com
+      - ADMIN_PASSWORD=sua_senha_segura_aqui
+      - DATABASE_URL=postgresql://nexa:nexa@db:5432/nexa-ai
+      - WHATSAPP_SESSION_DIR=/app/session
+      - WHATSAPP_PHONE_NUMBER=5511945361432
+      - GROQ_API_KEY=sua_chave_groq_aqui
+      - GROQ_MODEL=llama-3.3-70b-versatile
+      - LOG_LEVEL=info
+    volumes:
+      - nexa-session:/app/session
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://localhost:3001
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=nexa
+      - POSTGRES_PASSWORD=nexa
+      - POSTGRES_DB=nexa-ai
+    ports:
+      - "5432:5432"
+    volumes:
+      - nexa-db:/var/lib/postgresql/data
+
+volumes:
+  nexa-session:
+  nexa-db:

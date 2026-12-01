@@ -1,38 +1,12 @@
 {
   "$schema": "https://schemas.cloudflare.com/pages/v4/schemas/workers.json",
-  "name": "nexa-ai-backend",
-  "main": "backend/src/index.ts",
+  "name": "nexa-ai-frontend",
+  "main": "frontend/opennext.config.ts",
   "compatibility_date": "2024-11-29",
   "observability": {
     "enabled": true
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "nexa-ai-db",
-      "database_id": "SEU_D1_DATABASE_ID"
-    }
-  ],
-  "kv_namespaces": [
-    {
-      "binding": "SESSIONS",
-      "id": "SEU_KV_NAMESPACE_ID"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "BUCKET",
-      "bucket_name": "nexa-ai-files"
-    }
-  ],
   "vars": {
-    "GROQ_API_KEY": "SUA_GROQ_API_KEY",
-    "RESEND_API_KEY": "SUA_RESEND_API_KEY",
-    "VAPID_PUBLIC_KEY": "SEU_VAPID_PUBLIC_KEY",
-    "VAPID_PRIVATE_KEY": "SEU_VAPID_PRIVATE_KEY",
-    "NEXTAUTH_SECRET": "SUA_NEXTAUTH_SECRET",
-    "GOOGLE_CLIENT_ID": "SEU_GOOGLE_CLIENT_ID",
-    "GOOGLE_CLIENT_SECRET": "SEU_GOOGLE_CLIENT_SECRET",
-    "BACKEND_WS_URL": "WS://SEU_COMPUTADOR:3001"
+    "NEXT_PUBLIC_BACKEND_URL": "https://nexa-ai.onrender.com"
   }
 }

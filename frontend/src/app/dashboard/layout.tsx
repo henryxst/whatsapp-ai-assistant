@@ -39,7 +39,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="h-16 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-6">
             <Link href="/dashboard" className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
-                <Robot className="w-5 h-5" />
+                <Bot className="w-5 h-5" />
               </div>
               <span className="font-bold text-gray-900 dark:text-white">NEXA AI</span>
             </Link>

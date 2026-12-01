@@ -20,9 +20,7 @@ export async function login(email: string, password: string) {
   return apiRequest("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
 }
 
-export async function register(email: string, password: string) {
-  return apiRequest("/api/auth/register", { method: "POST", body: JSON.stringify({ email, password }) });
-}
+// Cadastro removido - apenas admin
 
 export async function getConversas() {
   return apiRequest("/api/conversas");
@@ -48,6 +46,21 @@ export async function connectWhatsapp() {
   return apiRequest("/api/whatsapp/connect", { method: "POST" });
 }
 
+export async function sendWhatsappMessage(to: string, text: string, conversation_id?: number) {
+  return apiRequest("/api/whatsapp/send", { 
+    method: "POST", 
+    body: JSON.stringify({ to, text, conversation_id }) 
+  });
+}
+
 export async function getStats() {
   return apiRequest("/api/dashboard/stats");
+}
+
+export async function getIaSettings() {
+  return apiRequest("/api/ia/settings");
+}
+
+export async function saveIaSettings(settings: any) {
+  return apiRequest("/api/ia/settings", { method: "POST", body: JSON.stringify(settings) });
 }
