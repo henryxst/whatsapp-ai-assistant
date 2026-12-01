@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Mail, Lock, GitHub } from "lucide-react";
+import { Mail, Lock, Github } from "lucide-react";
 import { login, register } from "@/lib/api";
 
 export default function LoginPage() {
@@ -106,7 +106,7 @@ export default function LoginPage() {
             onClick={() => {}}
             className="w-full inline-flex justify-center items-center space-x-3 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
           >
-            <GitHub className="h-5 w-5" /> GitHub
+            <Github className="h-5 w-5" /> Github
           </button>
         </div>
       </div>

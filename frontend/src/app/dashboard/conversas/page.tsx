@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Search, Filter, MoreHorizontal, Send, Clock, CheckCircle, Bot, User, RotateCcw } from "lucide-react";
+import { Search, Filter, MoreHorizontal, Send, Clock, CheckCircle, Bot, User, RotateCcw, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui";
 
