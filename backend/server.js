@@ -3,13 +3,16 @@ const express = require('express');
 const cors = require('cors');
 const http = require('http');
 const { Server } = require('socket.io');
-const { DatabaseSync } = require('node:sqlite');
+const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
 
 // ===== CONFIGURAÇÃO =====
 const PORT = process.env.PORT || 3001;
 const app = express();
+app.use(cors());
+app.use(express.json());
+
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 global.io = io;
@@ -17,7 +20,7 @@ global.io = io;
 // ===== BANCO SQLite nativo =====
 const dbDir = path.join(__dirname, 'data');
 fs.mkdirSync(path.join(__dirname, 'data'), { recursive: true });
-const db = new DatabaseSync(path.join(dbDir, 'nexa-ai.db'));
+const db = new Database(path.join(dbDir, 'nexa-ai.db'));
 db.exec(`PRAGMA journal_mode = WAL;`);
 
 // ===== ROTAS =====
