@@ -22,15 +22,11 @@ e esta versão do projeto está seguindo a [SemVer](https://semver.org/spec/v2.0
 ## [1.0.0] - 2026-12-03
 
 ### Adicionado
-- ✅ Protocolo de colaboração estruturado entre ChatGPT e OpenCode
-- ✅ Sistema de documentação para rastreabilidade:
-  - `AI_PROTOCOL.md`: Regras, responsabilidades e níveis de risco.
-  - `AI_INBOX.md`: Repositório de propostas do ChatGPT.
-  - `AI_REPORT.md`: Relatórios de execução e análise do OpenCode.
-  - `DECISIONS.md`: Registro histórico de decisões técnicas.
-- ✅ Fluxo de aprovação por níveis de risco (Baixo, Médio, Alto).
-- ✅ Guia de sincronização Git em `AGENTS.md`.
-- ✅ Sistema completo de atendimento WhatsApp com IA
+- ✅ Endpoint administrativo de reset de sessão (`POST /api/whatsapp/reset`) protegido por autenticação JWT e restrito a administradores
+- ✅ Limpeza programada do diretório de sessão do WhatsApp sem acesso ao Shell
+- ✅ Eventos em tempo real para sala do usuário (`io.to(userRoom).emit`)
+- ✅ Correção do envio do token JWT no handshake do Socket.IO
+- ✅ Mensagens de erro e logs detalhados para WhatsApp
 - ✅ Dashboard com 5 páginas principais:
   - Dashboard (estatísticas em tempo real)
   - Conectar WhatsApp (QR code + status)

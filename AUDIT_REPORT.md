@@ -153,8 +153,9 @@ Agora o overlay só aparece quando `isMobileMenuOpen === true` **e** apenas em m
 
 #### Eventos de Conexão e Desconexão
 - ✅ **`connection.update`:** Detecta `connecting`, `open`, `close`.
-- ✅ **Emitição via Socket.IO:** `io.emit('whatsapp-qr', { qr })`.
+- ✅ **Emitição via Socket.IO:** `io.to(userRoom).emit('whatsapp-qr', { qr })` (enviado para sala do usuário autenticado).
 - ✅ **Status Global:** `global.whatsappStatus` gerenciado corretamente.
+- ✅ **Autenticação Socket.IO:** Token JWT enviado no handshake pelo frontend.
 
 #### Comunicação com Frontend
 - ✅ **Socket.IO Server:** Configurado com CORS.
@@ -279,21 +280,15 @@ NEXT_PUBLIC_SOCKET_URL=http://localhost:3001
 
 ---
 
-### Correção 3: Logs de Debug e Logger do Baileys
-**Arquivos:** `backend/.env` e `backend/server.js`
-**Antes:**
-```bash
-LOG_LEVEL=info
-```
-
-**Depois:**
-```bash
-LOG_LEVEL=debug
-```
-
-**Adicionado:** `pino` ao `package.json` e corrigido o logger no `server.js`.
-
-**Impacto:** Backend agora exibe logs detalhados e o Baileys usa um logger compatível (`pino`), resolvendo o erro `Cannot read properties of undefined (reading 'child')`.
+### Correção 4: Reset Administrativo de Sessão (Sem Shell)
+**Arquivo:** `backend/server.js`
+**Problema:** Usuários do plano gratuito do Render não possuem acesso ao Shell para limpar sessões corrompidas do WhatsApp.
+**Solução:** Endpoint `POST /api/whatsapp/reset` protegido por autenticação JWT e restrito a administradores.
+**Funcionalidades:**
+- Encerra conexão Baileys ativa com `socket.end()`
+- Remove todo o conteúdo do diretório de sessão (`/app/session` no Render)
+- Reseta `global.whatsappStatus` e `global.whatsappQrCode`
+- Cria diretório vazio após limpeza
 
 ---
 
@@ -354,6 +349,7 @@ LOG_LEVEL=debug
 - ❌ **Teste em Produção:** Não possível sem autorização para fazer deploy.
 - ❌ **Teste com Celular:** Não possível sem celular físico e WhatsApp real.
 - ❌ **Teste de Cold Start:** Não possível sem tempo de espera de 30-60s no Render.
+- ✅ **Teste de Sessão:** Endpoint de reset de sessão disponível para limpeza programada (sem Shell).
 
 ---
 
