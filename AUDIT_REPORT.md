@@ -279,8 +279,8 @@ NEXT_PUBLIC_SOCKET_URL=http://localhost:3001
 
 ---
 
-### Correção 3: Logs de Debug no Backend
-**Arquivo:** `backend/.env`
+### Correção 3: Logs de Debug e Logger do Baileys
+**Arquivos:** `backend/.env` e `backend/server.js`
 **Antes:**
 ```bash
 LOG_LEVEL=info
@@ -291,7 +291,9 @@ LOG_LEVEL=info
 LOG_LEVEL=debug
 ```
 
-**Impacto:** Backend agora exibe logs detalhados para investigação.
+**Adicionado:** `pino` ao `package.json` e corrigido o logger no `server.js`.
+
+**Impacto:** Backend agora exibe logs detalhados e o Baileys usa um logger compatível (`pino`), resolvendo o erro `Cannot read properties of undefined (reading 'child')`.
 
 ---
 
