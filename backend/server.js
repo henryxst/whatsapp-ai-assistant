@@ -216,6 +216,7 @@ app.post('/api/whatsapp/connect', auth, async (req, res) => {
     global.whatsappSocket = sock;
 
     sock.ev.on('connection.update', (update) => {
+      console.log('[WhatsApp] Update de conexão recebido:', JSON.stringify(update));
       const { connection, lastDisconnect, qr } = update;
       if (connection === 'open') {
         global.whatsappStatus = 'authenticated';
