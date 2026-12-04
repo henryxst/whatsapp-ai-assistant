@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   MessageCircle,
@@ -27,11 +28,22 @@ const navItems = [
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const router = useRouter();
+
+  const handleLogout = () => {
+    if (typeof localStorage !== "undefined") localStorage.removeItem("token");
+    router.push("/login");
+  };
 
   return (
     <div className="flex h-screen overflow-hidden">
-      {/* Mobile Overlay */}
-      <div className="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm hidden md:block" onClick={() => setIsMobileMenuOpen(false)} />
+      {/* Mobile Overlay - só aparece no mobile quando o menu está aberto */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
 
       {/* Sidebar */}
       <aside className={`fixed inset-y-0 left-0 z-30 w-64 transform transition-transform duration-300 ease-in-out bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} md:relative md:translate-x-0 md:static`}>
@@ -65,7 +77,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </nav>
 
           <div className="p-4 border-t border-gray-200 dark:border-gray-800">
-            <button className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+            <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors">
               <LogOut className="w-5 h-5" />
               Sair
             </button>
@@ -108,7 +120,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               ))}
             </nav>
             <div className="p-4 border-t border-gray-200 dark:border-gray-800">
-              <button className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg">
+              <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg">
                 <LogOut className="w-5 h-5" />
                 Sair
               </button>

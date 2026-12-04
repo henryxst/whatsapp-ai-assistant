@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+const API_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001").replace(/\/$/, "");
 
 export async function apiRequest(endpoint: string, options: any = {}) {
   const token = typeof localStorage !== "undefined" ? localStorage.getItem("token") : null;
@@ -8,7 +8,11 @@ export async function apiRequest(endpoint: string, options: any = {}) {
   };
   if (token) headers["Authorization"] = `Bearer ${token}`;
 
-  const res = await fetch(`${API_URL}${endpoint}`, { ...options, headers });
+  // Garante que o endpoint comece com / e se for preciso, adiciona /api
+  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const fullUrl = `${API_URL}${cleanEndpoint}`;
+  
+  const res = await fetch(fullUrl, { ...options, headers });
   if (!res.ok) {
     const error = await res.json().catch(() => ({}));
     throw new Error(error.error || `Erro ${res.status}`);
