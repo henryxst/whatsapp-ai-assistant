@@ -10,6 +10,15 @@ import {
 } from "@/lib/api";
 import { Button } from "@/components/ui";
 
+import { useState, useEffect } from "react";
+import { QRCodeSVG } from "qrcode.react";
+import {
+  connectWhatsapp,
+  getWhatsappStatus,
+} from "@/lib/api";
+import { Button } from "@/components/ui";
+import { useSocket } from "@/hooks/useSocket";
+
 type WhatsappStatus =
   | "idle"
   | "loading"
@@ -21,6 +30,33 @@ export default function ConectarWhatsAppPage() {
   const [status, setStatus] = useState<WhatsappStatus>("idle");
   const [qrData, setQrData] = useState("");
   const [error, setError] = useState("");
+  const { socket } = useSocket();
+
+  useEffect(() => {
+    if (!socket) return;
+
+    socket.on("whatsapp-qr", (data: { qr: string }) => {
+      if (data?.qr) {
+        setQrData(data.qr);
+        setStatus("connecting");
+      }
+    });
+
+    socket.on("whatsapp-status", (data: { status: string }) => {
+      if (data?.status === "authenticated") {
+        setStatus("authenticated");
+        setQrData("");
+      } else if (data?.status === "disconnected" || data?.status === "error") {
+        setStatus("error");
+        setError("A conexão foi interrompida.");
+      }
+    });
+
+    return () => {
+      socket.off("whatsapp-qr");
+      socket.off("whatsapp-status");
+    };
+  }, [socket]);
 
   async function startConnection() {
     try {

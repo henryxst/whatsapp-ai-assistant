@@ -10,7 +10,9 @@ export function useSocket() {
   const [newMessage, setNewMessage] = useState<any>(null);
 
   useEffect(() => {
+    const token = typeof localStorage !== "undefined" ? localStorage.getItem("token") : null;
     const socket = io(BACKEND_URL, {
+      auth: { token },
       transports: ["websocket", "polling"],
       reconnection: true,
       reconnectionAttempts: 10,
