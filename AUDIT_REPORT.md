@@ -350,6 +350,7 @@ NEXT_PUBLIC_SOCKET_URL=http://localhost:3001
 - ❌ **Teste com Celular:** Não possível sem celular físico e WhatsApp real.
 - ❌ **Teste de Cold Start:** Não possível sem tempo de espera de 30-60s no Render.
 - ✅ **Teste de Sessão:** Endpoint de reset de sessão disponível para limpeza programada (sem Shell).
+- ✅ **Teste de Sessão:** Disponível via requisição HTTP (`POST /api/whatsapp/reset`) sem necessidade de Shell.
 
 ---
 
