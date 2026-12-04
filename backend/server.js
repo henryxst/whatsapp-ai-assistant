@@ -194,7 +194,13 @@ app.post('/api/whatsapp/connect', auth, async (req, res) => {
     const qrcode = require('qrcode-terminal');
 
     const sessionDir = process.env.WHATSAPP_SESSION_DIR || path.join(__dirname, 'session');
-    fs.mkdirSync(sessionDir, { recursive: true });
+    
+    // Log detalhado de inicialização
+    console.log('[WhatsApp] Iniciando em:', sessionDir);
+    if (!fs.existsSync(sessionDir)) fs.mkdirSync(sessionDir, { recursive: true });
+
+    const pino = require('pino');
+    const logger = pino({ level: 'debug' });
 
     const { state, saveCreds } = await useMultiFileAuthState(sessionDir);
 

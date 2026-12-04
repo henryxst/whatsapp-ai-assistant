@@ -12,6 +12,8 @@ export async function apiRequest(endpoint: string, options: any = {}) {
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
   const fullUrl = `${API_URL}${cleanEndpoint}`;
   
+  console.log(`[API] Chamando: ${fullUrl}`);
+  
   const res = await fetch(fullUrl, { ...options, headers });
   if (!res.ok) {
     const error = await res.json().catch(() => ({}));
