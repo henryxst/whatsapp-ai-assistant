@@ -198,10 +198,13 @@ app.post('/api/whatsapp/connect', auth, async (req, res) => {
 
     const { state, saveCreds } = await useMultiFileAuthState(sessionDir);
 
+    const pino = require('pino');
+    const logger = pino({ level: process.env.LOG_LEVEL || 'info' });
+
     const sock = makeWASocket({
       auth: state,
       printQRInTerminal: false,
-      logger: process.env.LOG_LEVEL === 'debug' ? console : undefined,
+      logger: logger,
     });
 
     global.whatsappSocket = sock;
