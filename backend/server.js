@@ -67,6 +67,44 @@ async function ensureAdmin() {
   }
 }
 
+// Rota de Reset Administrativo
+app.post('/api/whatsapp/reset', auth, async (req, res) => {
+  if (req.userRole !== 'admin') {
+    return res.status(403).json({ error: 'Acesso negado. Apenas admin.' });
+  }
+
+  try {
+    console.log('[WhatsApp] Reset solicitado pelo admin:', req.userEmail);
+
+    // 1. Encerrar conexão atual se existir
+    if (global.whatsappSocket) {
+      try {
+        await global.whatsappSocket.end(undefined);
+      } catch (e) {
+        console.error('[WhatsApp] Erro ao encerrar socket:', e);
+      }
+      global.whatsappSocket = null;
+    }
+
+    // 2. Resetar estados
+    global.whatsappStatus = 'disconnected';
+    global.whatsappQrCode = null;
+
+    // 3. Limpar diretório de sessão
+    const sessionDir = process.env.WHATSAPP_SESSION_DIR || path.join(__dirname, 'session');
+    if (fs.existsSync(sessionDir)) {
+      fs.rmSync(sessionDir, { recursive: true, force: true });
+      fs.mkdirSync(sessionDir, { recursive: true });
+      console.log('[WhatsApp] Diretório de sessão limpo com sucesso.');
+    }
+
+    res.json({ message: 'Sessão resetada com sucesso. Você pode iniciar uma nova conexão.' });
+  } catch (err) {
+    console.error('[WhatsApp] Erro ao resetar sessão:', err);
+    res.status(500).json({ error: 'Erro ao resetar sessão' });
+  }
+});
+
 // ===== ROTAS =====
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
